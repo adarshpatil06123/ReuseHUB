@@ -56,4 +56,14 @@ public class WishlistController {
     }
     wishlistService.remove(principal, listingId);
   }
+
+  @DeleteMapping
+  public void clear(
+      @AuthenticationPrincipal UserPrincipal principal
+  ) {
+    if (principal == null) {
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "Unauthorized");
+    }
+    wishlistService.clear(principal);
+  }
 }

@@ -37,7 +37,8 @@ public class AuthController {
         request.email(),
         request.password(),
         request.name(),
-        request.department()
+      request.department(),
+      request.college()
     );
     setCookie(httpRequest, response, token);
     return ResponseEntity.ok(new AuthResponse(token.expiresAt()));

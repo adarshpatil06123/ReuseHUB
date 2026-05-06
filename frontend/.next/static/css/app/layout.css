@@ -690,6 +690,13 @@ a {
   border-radius: 999px;
   border: 1px solid var(--line);
   font-size: 12px;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f1fbf5;
 }
 
 .filters select {
@@ -758,6 +765,33 @@ a {
   height: 160px;
   background: linear-gradient(135deg, #d7dde4, #f4f6f7);
   position: relative;
+}
+
+.wishlist-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: #c2c2c2;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.wishlist-heart.active {
+  color: #ffffff;
+  border-color: #e25555;
+  background: #e25555;
+}
+
+.wishlist-heart:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .market-media .tag {

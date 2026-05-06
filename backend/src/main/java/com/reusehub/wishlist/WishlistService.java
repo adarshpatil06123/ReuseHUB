@@ -9,6 +9,7 @@ import com.reusehub.user.UserRepository;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class WishlistService {
@@ -30,6 +31,7 @@ public class WishlistService {
     return wishlistItemRepository.findByUser_IdOrderByCreatedAtDesc(principal.getUserId());
   }
 
+  @Transactional
   public WishlistItem add(UserPrincipal principal, Long listingId) {
     User user = userRepository.findById(principal.getUserId())
         .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
@@ -45,10 +47,16 @@ public class WishlistService {
         });
   }
 
+  @Transactional
   public void remove(UserPrincipal principal, Long listingId) {
     if (!wishlistItemRepository.existsByUser_IdAndListing_Id(principal.getUserId(), listingId)) {
       throw new ApiException(HttpStatus.NOT_FOUND, "Wishlist item not found");
     }
     wishlistItemRepository.deleteByUser_IdAndListing_Id(principal.getUserId(), listingId);
+  }
+
+  @Transactional
+  public void clear(UserPrincipal principal) {
+    wishlistItemRepository.deleteByUser_Id(principal.getUserId());
   }
 }

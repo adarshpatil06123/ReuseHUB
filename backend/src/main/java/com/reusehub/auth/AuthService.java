@@ -40,7 +40,13 @@ public class AuthService {
     this.appProperties = appProperties;
   }
 
-  public JwtToken register(String email, String password, String name, String department) {
+  public JwtToken register(
+      String email,
+      String password,
+      String name,
+      String department,
+      String college
+  ) {
     String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
     if (!isAllowedDomain(normalizedEmail)) {
       throw new ApiException(HttpStatus.BAD_REQUEST, "Email domain not allowed");
@@ -54,6 +60,7 @@ public class AuthService {
     user.setPasswordHash(passwordEncoder.encode(password));
     user.setName(name);
     user.setDepartment(department);
+    user.setCollege(college);
     user.setActive(true);
     user.setEmailVerified(appProperties.isAutoVerifyEmail());
 

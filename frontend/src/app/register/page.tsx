@@ -11,6 +11,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [college, setCollege] = useState("");
   const [department, setDepartment] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +27,7 @@ export default function RegisterPage() {
         email,
         password,
         name,
+        college: college || undefined,
         department: department || undefined
       });
       window.location.href = nextParam;
@@ -105,15 +107,26 @@ export default function RegisterPage() {
               <label className="field">
                 University
                 <select
-                  name="department"
-                  value={department}
-                  onChange={(event) => setDepartment(event.target.value)}
+                  name="college"
+                  value={college}
+                  onChange={(event) => setCollege(event.target.value)}
                 >
                   <option value="">Select Institution</option>
                   <option>New Horizon College of Engineering</option>
                   <option>Other</option>
                 </select>
               </label>
+              <label className="field">
+                Department
+                <input
+                  type="text"
+                  name="department"
+                  value={department}
+                  onChange={(event) => setDepartment(event.target.value)}
+                />
+              </label>
+            </div>
+            <div className="field-row split">
               <label className="field">
                 Password
                 <input

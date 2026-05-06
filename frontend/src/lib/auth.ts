@@ -10,6 +10,7 @@ export type RegisterInput = {
   password: string;
   name: string;
   department?: string;
+  college?: string;
 };
 
 export async function login(input: LoginInput) {
