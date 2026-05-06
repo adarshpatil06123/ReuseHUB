@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DashboardSidebar from "@/components/DashboardSidebar";
 
 const listings = [
   {
@@ -40,21 +41,7 @@ export default function DashboardPage() {
   return (
     <div className="home dashboard-page">
       <main className="page dashboard-shell">
-        <aside className="dashboard-sidebar">
-          <div className="impact-card-panel">
-            <div className="impact-badge">Impact Dashboard</div>
-            <p>Rank: Eco-Warrior</p>
-          </div>
-          <nav className="impact-nav">
-            <button className="active">Overview</button>
-            <Link href="/dashboard/listings">My Listings</Link>
-            <Link href="/dashboard/orders">Orders</Link>
-            <Link href="/marketplace/1/chat">Messages</Link>
-          </nav>
-          <Link className="btn primary full" href="/marketplace/add">
-            + Add Item
-          </Link>
-        </aside>
+        <DashboardSidebar />
 
         <section className="dashboard-main">
           <div className="stat-grid">

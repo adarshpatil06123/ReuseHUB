@@ -50,50 +50,10 @@ type ChatSummary = {
   lastMessageAt: string | null;
 };
 
-const fallbackListing: ListingDetail = {
-  id: 0,
-  userId: 0,
-  title: "1970s Film Camera",
-  description: "Excellent mechanical condition, minor brass wear.",
-  category: "ELECTRONICS",
-  condition: "GOOD",
-  listingType: "SWAP",
-  price: "$120",
-  status: "ACTIVE",
-  imageUrls: []
-};
-
-const fallbackSeller: UserInfo = {
-  id: 0,
-  name: "Marcus Chen",
-  profileImageUrl: null
-};
-
-const chatPreview = [
-  {
-    name: "Marcus Chen",
-    message: "Is the vintage camera still available?",
-    time: "2m ago",
-    active: true
-  },
-  {
-    name: "Sarah Jenkins",
-    message: "Sent you a swap request",
-    time: "1h ago",
-    active: false
-  },
-  {
-    name: "David Miller",
-    message: "Thanks! The planter looks great in my dorm.",
-    time: "Yesterday",
-    active: false
-  }
-];
-
 export default function ChatPage({ params }: { params: { id: string } }) {
-  const [listing, setListing] = useState<ListingDetail>(fallbackListing);
-  const [seller, setSeller] = useState<UserInfo>(fallbackSeller);
-  const [currentUserId, setCurrentUserId] = useState<number>(1);
+  const [listing, setListing] = useState<ListingDetail | null>(null);
+  const [seller, setSeller] = useState<UserInfo | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [chatList, setChatList] = useState<ChatSummary[]>([]);
   const [draft, setDraft] = useState<string>("");
@@ -115,13 +75,13 @@ export default function ChatPage({ params }: { params: { id: string } }) {
           })
           .catch(() => {
             if (!mounted) return;
-            setSeller(fallbackSeller);
+            setSeller(null);
           });
       })
       .catch(() => {
         if (!mounted) return;
-        setListing(fallbackListing);
-        setSeller(fallbackSeller);
+        setListing(null);
+        setSeller(null);
       });
 
     apiRequest<UserInfo>("/users/me")
@@ -131,7 +91,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       })
       .catch(() => {
         if (!mounted) return;
-        setCurrentUserId(1);
+        setCurrentUserId(null);
       });
 
     apiRequest<ChatSummary[]>("/chats")
@@ -150,14 +110,14 @@ export default function ChatPage({ params }: { params: { id: string } }) {
   }, [params.id]);
 
   const threadKey = useMemo(() => {
-    if (!listingId || !seller.id || !currentUserId) return null;
+    if (!listingId || !seller?.id || !currentUserId) return null;
     const low = Math.min(currentUserId, seller.id);
     const high = Math.max(currentUserId, seller.id);
     return `${listingId}-${low}-${high}`;
-  }, [listingId, seller.id, currentUserId]);
+  }, [listingId, seller?.id, currentUserId]);
 
   useEffect(() => {
-    if (!threadKey || !seller.id || !currentUserId) return;
+    if (!threadKey || !seller?.id || !currentUserId) return;
 
     const client = new Client({
       webSocketFactory: () => new SockJS(`${API_BASE}/ws/chat`),
@@ -195,11 +155,11 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       clientRef.current = null;
       setConnected(false);
     };
-  }, [threadKey, listingId, seller.id, currentUserId]);
+  }, [threadKey, listingId, seller?.id, currentUserId]);
 
   const handleSend = () => {
     const text = draft.trim();
-    if (!text || !clientRef.current || !seller.id) return;
+    if (!text || !clientRef.current || !seller?.id || !currentUserId) return;
     clientRef.current.publish({
       destination: "/app/chat.send",
       body: JSON.stringify({
@@ -233,16 +193,20 @@ export default function ChatPage({ params }: { params: { id: string } }) {
   };
 
   const listingTypeLabel = useMemo(() => {
+    if (!listing) return "";
     if (listing.listingType === "SWAP") return "Swap Only";
     if (listing.listingType === "DONATE") return "Free";
     return "Direct Buy";
-  }, [listing.listingType]);
+  }, [listing]);
 
   const priceLabel = useMemo(() => {
+    if (!listing) return "";
     if (listing.listingType === "SWAP") return "Trade";
-    if (listing.listingType === "DONATE") return "$0";
-    return listing.price ?? "$0";
-  }, [listing.listingType, listing.price]);
+    if (listing.listingType === "DONATE") return "Free";
+    const numericPrice = Number(String(listing.price || "0").replace(/[^0-9.]/g, ""));
+    if (Number.isNaN(numericPrice)) return "₹0";
+    return `₹${numericPrice.toLocaleString()}`;
+  }, [listing]);
 
   return (
     <div className="home chat-page">
@@ -257,7 +221,6 @@ export default function ChatPage({ params }: { params: { id: string } }) {
             <button>My Listings</button>
             <button>Orders</button>
             <button className="active">Messages</button>
-            <button>Leaderboard</button>
           </nav>
           <Link className="btn primary full" href="/marketplace/add">
             + Add Item
@@ -273,37 +236,33 @@ export default function ChatPage({ params }: { params: { id: string } }) {
             </div>
           </div>
           <div className="message-panel-list">
-            {(chatList.length ? chatList : chatPreview.map((chat, index) => ({
-              threadKey: `fallback-${index}`,
-              listingId,
-              otherUserId: index + 1,
-              otherUserName: chat.name,
-              otherUserAvatar: null,
-              lastMessage: chat.message,
-              lastMessageAt: null
-            }))).map((chat) => {
-              const isActive = threadKey ? chat.threadKey === threadKey : false;
-              const initial = chat.otherUserName ? chat.otherUserName[0] : "?";
-              return (
-                <button key={chat.threadKey} className={`chat-preview ${isActive ? "active" : ""}`}>
-                  <div className="avatar">{initial}</div>
-                  <div className="chat-preview-body">
-                    <strong>{chat.otherUserName}</strong>
-                    <span>{chat.lastMessage}</span>
-                  </div>
-                  <time>{formatRelative(chat.lastMessageAt) || ""}</time>
-                </button>
-              );
-            })}
+            {chatList.length === 0 ? (
+              <div className="chat-empty">No conversations yet.</div>
+            ) : (
+              chatList.map((chat) => {
+                const isActive = threadKey ? chat.threadKey === threadKey : false;
+                const initial = chat.otherUserName ? chat.otherUserName[0] : "?";
+                return (
+                  <button key={chat.threadKey} className={`chat-preview ${isActive ? "active" : ""}`}>
+                    <div className="avatar">{initial}</div>
+                    <div className="chat-preview-body">
+                      <strong>{chat.otherUserName}</strong>
+                      <span>{chat.lastMessage}</span>
+                    </div>
+                    <time>{formatRelative(chat.lastMessageAt) || ""}</time>
+                  </button>
+                );
+              })
+            )}
           </div>
         </section>
 
         <section className="thread-panel">
           <div className="thread-header">
             <div className="thread-user">
-              <div className="avatar">{seller.name.slice(0, 1)}</div>
+              <div className="avatar">{seller?.name?.slice(0, 1) || "?"}</div>
               <div>
-                <strong>{seller.name}</strong>
+                <strong>{seller?.name || "Unknown"}</strong>
                 <span>{connected ? "Online" : "Connecting..."}</span>
               </div>
             </div>
@@ -315,18 +274,11 @@ export default function ChatPage({ params }: { params: { id: string } }) {
           </div>
 
           <div className="thread-body">
-            <div className="thread-date">Monday, Oct 24</div>
-
-            <div className="chat-offer">
-              <div className="offer-text">
-                <strong>{seller.name} requested a swap</strong>
-                <span>He offered: Restored Record Player in exchange for your Vintage Camera.</span>
+            {messages.length > 0 ? (
+              <div className="thread-date">
+                {new Date(messages[messages.length - 1].createdAt).toLocaleDateString()}
               </div>
-              <div className="offer-actions">
-                <button className="btn primary">View Offer</button>
-                <button className="btn ghost">Decline</button>
-              </div>
-            </div>
+            ) : null}
 
             {messages.map((message) => {
               const isMe = message.senderId === currentUserId;
@@ -362,22 +314,17 @@ export default function ChatPage({ params }: { params: { id: string } }) {
             <div
               className="item-image"
               style={
-                listing.imageUrls[0]
+                listing?.imageUrls?.[0]
                   ? { backgroundImage: `url(${listing.imageUrls[0]})` }
                   : undefined
               }
             />
             <div className="item-header">
-              <h4>{listing.title}</h4>
+              <h4>{listing?.title || "Loading..."}</h4>
               <span className="tag">{listingTypeLabel}</span>
             </div>
-            <p>{listing.description}</p>
+            <p>{listing?.description || ""}</p>
             <div className="item-price">{priceLabel}</div>
-          </div>
-          <div className="quick-actions">
-            <button className="btn primary full">Accept Swap</button>
-            <button className="btn ghost full">Direct Buy</button>
-            <button className="btn ghost full">Decline Offer</button>
           </div>
           <div className="safe-card">
             <strong>Safety First</strong>

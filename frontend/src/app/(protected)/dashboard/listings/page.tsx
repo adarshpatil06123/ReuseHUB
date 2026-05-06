@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DashboardSidebar from "@/components/DashboardSidebar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
@@ -257,24 +258,7 @@ export default function ListingsPage() {
   return (
     <div className="home listings-page">
       <main className="page dashboard-shell listings-shell">
-        <aside className="dashboard-sidebar">
-          <div className="impact-card-panel">
-            <div className="impact-badge">Impact Dashboard</div>
-            <p>Rank: Eco-Warrior</p>
-          </div>
-          <nav className="impact-nav">
-            <Link href="/dashboard">Overview</Link>
-            <Link className="active" href="/dashboard/listings">
-              My Listings
-            </Link>
-            <Link href="/dashboard/orders">Orders</Link>
-            <Link href="/marketplace/1/chat">Messages</Link>
-            <button>Leaderboard</button>
-          </nav>
-          <Link className="btn primary full" href="/marketplace/add">
-            + Add Item
-          </Link>
-        </aside>
+        <DashboardSidebar />
 
         <section className="listings-main">
           <div className="listings-header">
