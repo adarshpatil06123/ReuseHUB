@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { apiRequest, appRequest } from "@/lib/api";
+import { CATEGORY_OPTIONS } from "@/lib/categories";
 
 type Listing = {
   id: number;
@@ -24,21 +25,6 @@ type WishlistItemResponse = {
   savedAt: string;
 };
 
-type CategoryOption = {
-  value: string;
-  label: string;
-};
-
-const categoryOptions: CategoryOption[] = [
-  { value: "ELECTRONICS", label: "Electronics" },
-  { value: "FURNITURE", label: "Furniture" },
-  { value: "BOOKS", label: "Books" },
-  { value: "CLOTHING", label: "Clothing" },
-  { value: "KITCHENWARE", label: "Kitchenware" },
-  { value: "FOOD", label: "Food" },
-  { value: "LAB_EQUIPMENT", label: "Lab Equipment" },
-  { value: "STATIONERY", label: "Stationery" }
-];
 
 const conditionOptions = ["New", "Good", "Fair"] as const;
 
@@ -141,6 +127,23 @@ export default function MarketplacePage() {
         setError(err instanceof Error ? err.message : "Failed to load listings");
         setListings(fallbackListings);
         setPriceMax(500);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    appRequest<WishlistItemResponse[]>("/api/wishlist")
+      .then((data) => {
+        if (!mounted) return;
+        setWishlistIds(new Set(data.map((item) => item.listing.id)));
+      })
+      .catch((err) => {
+        if (!mounted) return;
+        setError(err instanceof Error ? err.message : "Unable to load wishlist");
+        setWishlistIds(new Set());
       });
     return () => {
       mounted = false;
@@ -264,7 +267,7 @@ export default function MarketplacePage() {
             />
             All
           </label>
-          {categoryOptions.map((option) => (
+          {CATEGORY_OPTIONS.map((option) => (
             <label key={option.value}>
               <input
                 type="checkbox"

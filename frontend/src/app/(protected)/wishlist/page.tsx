@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest, appRequest } from "@/lib/api";
+import { CATEGORY_OPTIONS } from "@/lib/categories";
 
 type ListingResponse = {
   id: number;
@@ -89,7 +90,8 @@ export default function WishlistPage() {
   }, []);
 
   const categoryOptions = useMemo(() => {
-    return Array.from(new Set(items.map((item) => item.listing.category))).sort();
+    const wishlistCategories = new Set(items.map((item) => item.listing.category));
+    return CATEGORY_OPTIONS.filter((option) => wishlistCategories.has(option.value));
   }, [items]);
 
   const filteredItems = useMemo(() => {
@@ -209,13 +211,13 @@ export default function WishlistPage() {
                 All
               </label>
               {categoryOptions.map((category) => (
-                <label className="filter-option" key={category}>
+                <label className="filter-option" key={category.value}>
                   <input
                     type="checkbox"
-                    checked={selectedCategories.includes(category)}
-                    onChange={() => toggleCategory(category)}
+                    checked={selectedCategories.includes(category.value)}
+                    onChange={() => toggleCategory(category.value)}
                   />
-                  {formatCategoryLabel(category)}
+                  {category.label}
                 </label>
               ))}
             </div>

@@ -1,20 +1,23 @@
 package com.reusehub.auth;
 
-import com.reusehub.auth.dto.AuthResponse;
-import com.reusehub.auth.dto.LoginRequest;
-import com.reusehub.auth.dto.RegisterRequest;
-import com.reusehub.auth.dto.VerifyEmailRequest;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.validation.Valid;
 import java.time.Duration;
 import java.time.Instant;
+
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.reusehub.auth.dto.AuthResponse;
+import com.reusehub.auth.dto.LoginRequest;
+import com.reusehub.auth.dto.RegisterRequest;
+import com.reusehub.auth.dto.VerifyEmailRequest;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/auth")

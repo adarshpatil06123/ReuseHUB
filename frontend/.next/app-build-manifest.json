@@ -1,9 +1,9 @@
 {
   "pages": {
-    "/(protected)/marketplace/page": [
+    "/(protected)/logout/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(protected)/marketplace/page.js"
+      "static/chunks/app/(protected)/logout/page.js"
     ],
     "/(protected)/layout": [
       "static/chunks/webpack.js",
@@ -16,20 +16,55 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
-    "/(protected)/marketplace/[id]/page": [
+    "/login/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(protected)/marketplace/[id]/page.js"
+      "static/chunks/app/login/page.js"
     ],
-    "/(protected)/page": [
+    "/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(protected)/page.js"
+      "static/chunks/app/page.js"
     ],
     "/(protected)/wishlist/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/(protected)/wishlist/page.js"
+    ],
+    "/(protected)/marketplace/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/marketplace/page.js"
+    ],
+    "/(protected)/dashboard/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/dashboard/page.js"
+    ],
+    "/(protected)/dashboard/listings/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/dashboard/listings/page.js"
+    ],
+    "/(protected)/marketplace/add/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/marketplace/add/page.js"
+    ],
+    "/(protected)/marketplace/[id]/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/marketplace/[id]/page.js"
+    ],
+    "/(protected)/dashboard/orders/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/dashboard/orders/page.js"
+    ],
+    "/(protected)/marketplace/[id]/chat/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(protected)/marketplace/[id]/chat/page.js"
     ]
   }
 }

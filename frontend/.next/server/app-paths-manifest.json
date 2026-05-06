@@ -2,5 +2,10 @@
   "/api/wishlist/route": "app/api/wishlist/route.js",
   "/(protected)/wishlist/page": "app/(protected)/wishlist/page.js",
   "/(protected)/marketplace/page": "app/(protected)/marketplace/page.js",
-  "/(protected)/page": "app/(protected)/page.js"
+  "/(protected)/dashboard/page": "app/(protected)/dashboard/page.js",
+  "/(protected)/dashboard/listings/page": "app/(protected)/dashboard/listings/page.js",
+  "/(protected)/marketplace/add/page": "app/(protected)/marketplace/add/page.js",
+  "/(protected)/dashboard/orders/page": "app/(protected)/dashboard/orders/page.js",
+  "/(protected)/marketplace/[id]/page": "app/(protected)/marketplace/[id]/page.js",
+  "/(protected)/marketplace/[id]/chat/page": "app/(protected)/marketplace/[id]/chat/page.js"
 }

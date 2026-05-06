@@ -1,9 +1,5 @@
 package com.reusehub.auth;
 
-import com.reusehub.common.ApiException;
-import com.reusehub.config.AppProperties;
-import com.reusehub.user.User;
-import com.reusehub.user.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -11,9 +7,15 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
 import java.util.Locale;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.reusehub.common.ApiException;
+import com.reusehub.config.AppProperties;
+import com.reusehub.user.User;
+import com.reusehub.user.UserRepository;
 
 @Service
 public class AuthService {
